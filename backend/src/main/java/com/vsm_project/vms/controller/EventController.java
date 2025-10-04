@@ -21,6 +21,13 @@ public class EventController {
         return eventService.getAllEvents();
     }
 
+    // ADD THIS MISSING METHOD
+    @GetMapping("/{id}")
+    public Event getEventById(@PathVariable Long id) {
+        return eventService.getEventById(id)
+                .orElseThrow(() -> new RuntimeException("Event not found with id " + id));
+    }
+
     @PostMapping
     public Event addEvent(@RequestBody Event event) {
         return eventService.saveEvent(event);
